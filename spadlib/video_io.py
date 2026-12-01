@@ -230,11 +230,7 @@ class LazyCineFrames:
 
         starts = range(0, len(idxs), self.chunk_frames)
         with ThreadPoolExecutor(self.n_workers) as ex:
-            # only show progress for reads that take more than one round of threads
-            list(tqdm(
-                ex.map(load, starts), total=len(starts), desc="Reading .cine frames",
-                leave=False, disable=len(starts) <= self.n_workers,
-            ))
+            list(ex.map(load, starts))
         return out
 
     def _read_raw(self, idxs):
